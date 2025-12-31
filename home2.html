@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TanzMED - Home Advanced</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #005b96; --accent: #76c043; --bg: #f4f6f9; --white: #ffffff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #e0e5ec; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        
+        .mobile-frame {
+            width: 375px; height: 812px; background: var(--bg); border-radius: 30px;
+            overflow-y: auto; position: relative; border: 8px solid #000;
+        }
+
+        /* Advanced Header */
+        .header {
+            padding: 20px; background: var(--white); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10;
+        }
+        .user-info h3 { font-size: 16px; color: #333; }
+        .user-info span { font-size: 11px; color: var(--accent); font-weight: 600; background: #eef9e6; padding: 2px 8px; border-radius: 10px; }
+        .header-icons i { font-size: 18px; margin-left: 15px; color: #555; cursor: pointer; }
+
+        /* Dashboard Widget */
+        .dashboard-widget {
+            margin: 20px; padding: 15px; background: linear-gradient(to right, #005b96, #0082c3);
+            border-radius: 15px; color: white; display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 91, 150, 0.2);
+        }
+        .widget-text h4 { font-size: 14px; margin-bottom: 5px; }
+        .widget-text p { font-size: 11px; opacity: 0.9; }
+        .widget-btn { background: rgba(255,255,255,0.2); padding: 5px 12px; border-radius: 8px; font-size: 11px; cursor: pointer;}
+
+        /* Dense Grid for Experienced Users */
+        .section-header { padding: 0 20px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; margin-top: 10px; }
+        .section-header h4 { font-size: 14px; color: #333; font-weight: 600; }
+        .section-header a { font-size: 11px; color: var(--primary); text-decoration: none; }
+
+        .category-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; padding: 0 20px 20px 20px;
+        }
+        .cat-item { display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer; }
+        .cat-icon {
+            width: 50px; height: 50px; background: var(--white); border-radius: 14px;
+            display: flex; align-items: center; justify-content: center; color: var(--primary);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin-bottom: 8px; font-size: 20px; transition: 0.2s;
+        }
+        .cat-icon:hover { transform: scale(1.05); box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+        .cat-item span { font-size: 10px; color: #555; font-weight: 500; }
+
+        /* Monetization / Feed */
+        .feed-section { padding: 0 20px 80px 20px; }
+        .feed-card {
+            background: var(--white); border-radius: 15px; overflow: hidden; margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05); display: flex;
+        }
+        .feed-img { width: 110px; height: 110px; background: #eee; position: relative; }
+        .feed-img img { width: 100%; height: 100%; object-fit: cover; }
+        .feed-tag { position: absolute; top: 0; left: 0; background: var(--accent); color: white; padding: 2px 6px; font-size: 9px; border-bottom-right-radius: 8px; }
+        
+        .feed-content { padding: 12px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .feed-content h4 { font-size: 13px; margin-bottom: 5px; color: #333; }
+        .feed-content p { font-size: 10px; color: #777; line-height: 1.4; margin-bottom: 8px; }
+        .shop-row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+        .price { color: var(--primary); font-weight: 700; font-size: 14px; }
+        .add-btn { background: #eaf4fb; color: var(--primary); border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 12px; }
+
+        /* Switch View Button (Brief Requirement) */
+        .switch-view-btn {
+            margin: 0 20px 20px; padding: 12px; background: #e8eaf6; border-radius: 12px;
+            text-align: center; font-size: 12px; color: var(--primary); font-weight: 600; cursor: pointer;
+            border: 1px dashed var(--primary); display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: absolute; bottom: 0; width: 100%; background: var(--white);
+            display: flex; justify-content: space-around; padding: 15px 0; border-top: 1px solid #eee;
+        }
+        .nav-item { text-align: center; color: #ccc; font-size: 10px; cursor: pointer; }
+        .nav-item.active { color: var(--primary); }
+        .nav-item i { font-size: 20px; display: block; margin-bottom: 4px; }
+    </style>
+</head>
+<body>
+    <div class="mobile-frame">
+        <div class="header">
+            <div class="user-info">
+                <h3>Hi, Nyoni</h3>
+                <span>Premium Member <i class="fas fa-crown"></i></span>
+            </div>
+            <div class="header-icons">
+                <i class="fas fa-search"></i>
+                <i class="fas fa-bell"></i>
+            </div>
+        </div>
+
+        <div class="dashboard-widget">
+            <div class="widget-text">
+                <h4>Upcoming Appointment</h4>
+                <p>Dr. Sarah • Cardiologist • Tomorrow 10 AM</p>
+            </div>
+            <div class="widget-btn">View</div>
+        </div>
+
+        <div class="section-header">
+            <h4>Medical Services</h4>
+            <a href="#">Edit</a>
+        </div>
+        <div class="category-grid">
+            <div class="cat-item"><div class="cat-icon"><i class="fas fa-user-doctor"></i></div><span>Doctor</span></div>
+            <div class="cat-item"><div class="cat-icon"><i class="fas fa-hospital"></i></div><span>Hospital</span></div>
+            <div class="cat-item"><div class="cat-icon"><i class="fas fa-prescription-bottle"></i></div><span>Pharmacy</span></div>
+            <div class="cat-item"><div class="cat-icon"><i class="fas fa-vial"></i></div><span>Lab Test</span></div>
+        </div>
+
+        <div class="section-header">
+            <h4>Lifestyle & Care</h4>
+        </div>
+        <div class="category-grid">
+            <div class="cat-item"><div class="cat-icon" style="color: #e91e63"><i class="fas fa-heartbeat"></i></div><span>Women</span></div>
+            <div class="cat-item"><div class="cat-icon" style="color: #ff9800"><i class="fas fa-brain"></i></div><span>Mental</span></div>
+            <div class="cat-item"><div class="cat-icon" style="color: #4caf50"><i class="fas fa-apple-alt"></i></div><span>Nutrition</span></div>
+            <div class="cat-item"><div class="cat-icon" style="color: #9c27b0"><i class="fas fa-users"></i></div><span>Community</span></div>
+        </div>
+
+        <div class="section-header">
+            <h4>Suggested for You</h4>
+            <a href="#">Shop All</a>
+        </div>
+        <div class="feed-section">
+            <div class="feed-card">
+                <div class="feed-img">
+                    <span class="feed-tag">30% OFF</span>
+                    <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500" alt="Vitamins">
+                </div>
+                <div class="feed-content">
+                    <h4>Immunity Booster Pack</h4>
+                    <p>Suggested based on your recent flu search.</p>
+                    <div class="shop-row">
+                        <span class="price">Tsh 15,000</span>
+                        <button class="add-btn">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="switch-view-btn" onclick="location.href='index.html'">
+                <i class="fas fa-leaf"></i> Switch to Simple View
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item active"><i class="fas fa-home"></i><span>Home</span></div>
+            <div class="nav-item"><i class="fas fa-calendar-check"></i><span>Appt</span></div>
+            <div class="nav-item"><i class="fas fa-shopping-cart"></i><span>Shop</span></div>
+            <div class="nav-item"><i class="fas fa-user"></i><span>Profile</span></div>
+        </div>
+    </div>
+</body>
+</html>
